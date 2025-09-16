@@ -1,0 +1,2144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akash K - AI/ML Engineer & Full-Stack Developer</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #667eea;
+            --primary-dark: #5a67d8;
+            --secondary: #764ba2;
+            --accent: #f093fb;
+            --oracle-red: #ff0000;
+            --oracle-gold: #ffd700;
+            --text-dark: #2d3748;
+            --text-light: #718096;
+            --bg-light: #f7fafc;
+            --white: #ffffff;
+            --shadow: 0 10px 25px rgba(0,0,0,0.1);
+            --shadow-hover: 0 20px 40px rgba(0,0,0,0.15);
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Malgun Gothic', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Enhanced Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #f5576c, #4facfe, #00f2fe);
+            background-size: 600% 600%;
+            animation: gradientShift 20s ease infinite;
+            z-index: -2;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            25% { background-position: 100% 50%; }
+            50% { background-position: 100% 100%; }
+            75% { background-position: 0% 100%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(15px);
+            z-index: -1;
+        }
+
+        /* Enhanced Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 1rem 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 0.5rem 0;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-1);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        nav a:hover::before, nav a.active::before {
+            width: 80%;
+        }
+
+        nav a:hover, nav a.active {
+            background: var(--gradient-1);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Enhanced Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        .hero .subtitle {
+            font-size: 1.8rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-weight: 300;
+        }
+
+        .hero .location-status {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 1.2rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Oracle Achievement Banner */
+        .oracle-banner {
+            background: linear-gradient(135deg, var(--oracle-red), #dc2626);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 15px;
+            margin: 2rem auto;
+            max-width: 800px;
+            box-shadow: var(--shadow-hover);
+            animation: pulseGlow 2s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: var(--shadow-hover); }
+            50% { box-shadow: 0 0 30px rgba(255, 0, 0, 0.3); }
+        }
+
+        .oracle-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .oracle-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .oracle-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 8rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section h2 {
+            text-align: center;
+            font-size: 3.5rem;
+            margin-bottom: 4rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.3rem;
+            color: var(--text-light);
+            margin-bottom: 4rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Enhanced About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 5rem;
+            align-items: start;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 25px;
+            box-shadow: var(--shadow-hover);
+            text-align: center;
+            transition: all 0.3s ease;
+            position: sticky;
+            top: 120px;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            font-weight: bold;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-grid {
+            display: grid;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 0.8rem 1rem;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .contact-item:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .about-text {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .about-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .about-card h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .about-card p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .highlight-text {
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+        }
+
+        /* Enhanced Education Section */
+        .education-grid {
+            display: grid;
+            gap: 3rem;
+        }
+
+        .education-item {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .education-timeline {
+            width: 120px;
+            text-align: center;
+            position: relative;
+        }
+
+        .education-timeline::after {
+            content: '';
+            position: absolute;
+            right: -1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            box-shadow: 0 0 0 5px white, 0 0 0 10px var(--primary);
+        }
+
+        .education-year {
+            background: var(--gradient-1);
+            color: white;
+            padding: 1rem;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .education-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        .education-content:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .education-content h4 {
+            color: var(--primary);
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .education-school {
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .education-grade {
+            background: var(--gradient-2);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-size: 1rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .education-details {
+            color: var(--text-light);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* Enhanced Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .skill-category {
+            background: white;
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-category::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient-1);
+        }
+
+        .skill-category:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .skill-category h4 {
+            color: var(--primary);
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 700;
+        }
+
+        .skill-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .skill-tag {
+            background: var(--gradient-1);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-tag:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow);
+        }
+
+        .skill-level {
+            margin-top: 1rem;
+        }
+
+        .skill-progress {
+            background: #e2e8f0;
+            border-radius: 10px;
+            height: 8px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .skill-progress-bar {
+            height: 100%;
+            background: var(--gradient-1);
+            border-radius: 10px;
+            transition: width 2s ease;
+        }
+
+        /* Enhanced Experience Section */
+        .experience-grid {
+            display: grid;
+            gap: 3rem;
+        }
+
+        .experience-item {
+            background: white;
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border-left: 8px solid var(--primary);
+            position: relative;
+        }
+
+        .experience-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .experience-header {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            align-items: start;
+        }
+
+        .experience-title h4 {
+            color: var(--primary);
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .experience-company {
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .experience-date {
+            background: var(--gradient-2);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .experience-description {
+            color: var(--text-light);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .experience-achievements {
+            margin-top: 1.5rem;
+        }
+
+        .experience-achievements ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .experience-achievements li {
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .experience-achievements li::before {
+            content: '▶';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .achievement-metric {
+            background: rgba(102, 126, 234, 0.1);
+            color: var(--primary);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Enhanced Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .project-header {
+            background: var(--gradient-1);
+            color: white;
+            padding: 2.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shimmer 4s ease-in-out infinite;
+        }
+
+        .project-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-header h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-content {
+            padding: 3rem;
+        }
+
+        .project-status {
+            display: inline-block;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .project-description {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .tech-tag {
+            background: rgba(102, 126, 234, 0.1);
+            color: var(--primary);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Enhanced Certifications Section */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .cert-item {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cert-item.oracle-cert {
+            border: 3px solid var(--oracle-red);
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.2);
+        }
+
+        .cert-item.oracle-cert::before {
+            content: '🏆 LATEST';
+            position: absolute;
+            top: -10px;
+            right: -30px;
+            background: var(--oracle-red);
+            color: white;
+            padding: 5px 40px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            transform: rotate(45deg);
+        }
+
+        .cert-item:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .cert-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            background: var(--gradient-1);
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .cert-item.oracle-cert .cert-icon {
+            background: linear-gradient(135deg, var(--oracle-red), #dc2626);
+        }
+
+        .cert-item h5 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .cert-item.oracle-cert h5 {
+            color: var(--oracle-red);
+        }
+
+        .cert-date {
+            background: var(--gradient-2);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        .cert-verify {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .verify-btn {
+            background: var(--oracle-red);
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .verify-btn:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+        }
+
+        /* Publications Section */
+        .publications-grid {
+            display: grid;
+            gap: 3rem;
+        }
+
+        .publication-item {
+            background: white;
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            border-left: 8px solid var(--accent);
+            transition: all 0.3s ease;
+        }
+
+        .publication-item:hover {
+            transform: translateX(10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .publication-item h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .publication-status {
+            display: inline-block;
+            background: var(--gradient-2);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .publication-description {
+            color: var(--text-light);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* Enhanced Footer */
+        footer {
+            background: linear-gradient(135deg, var(--text-dark), var(--primary));
+            color: white;
+            padding: 5rem 2rem 3rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-cta {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .footer-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.5rem;
+        }
+
+        .social-link:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .footer-divider {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            opacity: 0.8;
+        }
+
+        .korea-flag {
+            font-size: 1.2rem;
+            margin: 0 0.5rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .profile-card {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.4rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                gap: 1rem;
+                padding: 0 1rem;
+            }
+
+            .section {
+                padding: 5rem 1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .experience-header {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .education-item {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .education-timeline::after {
+                display: none;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Loading animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Advanced animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Code syntax highlighting for technical details */
+        .code-snippet {
+            background: #1a1a1a;
+            color: #00ff00;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    <div class="bg-overlay"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <ul>
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#education" class="nav-link">Education</a></li>
+            <li><a href="#skills" class="nav-link">Skills</a></li>
+            <li><a href="#experience" class="nav-link">Experience</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#certifications" class="nav-link">Certifications</a></li>
+            <li><a href="#publications" class="nav-link">Publications</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="floating">Akash K</h1>
+            <p class="subtitle">AI/ML Engineer • Full-Stack Developer • Research Enthusiast</p>
+            <div class="location-status">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Exchange Student at Woosong University, South Korea <span class="korea-flag">🇰🇷</span></span>
+            </div>
+            
+            <!-- Oracle Achievement Banner -->
+            <div class="oracle-banner">
+                <div class="oracle-content">
+                    <div class="oracle-badge">🏆 LATEST ACHIEVEMENT</div>
+                    <h3>Oracle Cloud Infrastructure AI Foundations Associate Certified</h3>
+                    <p>Globally Recognized • Proctored Exam • September 15, 2025</p>
+                </div>
+            </div>
+
+            <div class="hero-buttons">
+                <a href="#about" class="btn btn-primary">
+                    <i class="fas fa-rocket"></i> Explore My Journey
+                </a>
+                <a href="mailto:akash23@karunya.edu.in" class="btn btn-outline">
+                    <i class="fas fa-envelope"></i> Let's Connect
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section fade-in">
+        <h2>About Me</h2>
+        <p class="section-subtitle">Passionate AI/ML Engineer bridging innovation between India and South Korea</p>
+        
+        <div class="about-content">
+            <div class="profile-card">
+                <div class="profile-img floating">AK</div>
+                <h3>Akash K</h3>
+                <p><strong>B.Tech AI/ML Student</strong></p>
+                <p>Exchange Student 🇰🇷</p>
+                
+                <div class="contact-grid">
+                    <a href="tel:010-2250-2368" class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <strong>Korea</strong><br>
+                            010-2250-2368
+                        </div>
+                    </a>
+                    
+                    <a href="tel:+919742763315" class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-mobile-alt"></i></div>
+                        <div>
+                            <strong>India</strong><br>
+                            +91 9742763315
+                        </div>
+                    </a>
+                    
+                    <a href="mailto:akash23@karunya.edu.in" class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-university"></i></div>
+                        <div>
+                            <strong>Official</strong><br>
+                            akash23@karunya.edu.in
+                        </div>
+                    </a>
+                    
+                    <a href="mailto:akashkechu635@gmail.com" class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <strong>Personal</strong><br>
+                            akashkechu635@gmail.com
+                        </div>
+                    </a>
+                    
+                    <a href="https://www.linkedin.com/in/akash-k-37265b28a" target="_blank" class="contact-item">
+                        <div class="contact-icon"><i class="fab fa-linkedin"></i></div>
+                        <div>
+                            <strong>LinkedIn</strong><br>
+                            Professional Profile
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="about-text">
+                <div class="about-card">
+                    <h3>🚀 Professional Summary</h3>
+                    <p>Enthusiastic and detail-oriented <span class="highlight-text">3rd-year B.Tech Computer Science (AI & ML) student</span> from Karunya Institute of Technology and Sciences, India, currently pursuing a <span class="highlight-text">semester abroad at Woosong University, South Korea</span> as a selected exchange student.</p>
+                    
+                    <p>With a strong foundation in <span class="highlight-text">AI/ML model development, software engineering, and full-stack development</span>, I bring both theoretical knowledge and practical industry experience through three completed internships and ongoing international collaboration.</p>
+                </div>
+
+                <div class="about-card">
+                    <h3>🎯 Current Focus</h3>
+                    <p>Currently studying <span class="highlight-text">AI & Big Data</span> at Woosong University while working on a capstone project with a South Korean company. This international experience has enhanced my cross-cultural communication skills and provided deep insights into Korea's advanced technology ecosystem.</p>
+                    
+                    <p>Specialized in <span class="highlight-text">Python development, machine learning algorithms, cloud platforms (AWS, GCP, Oracle Cloud), and scalable system architecture</span>. Recent Oracle Cloud certification demonstrates commitment to cutting-edge cloud technologies.</p>
+                </div>
+
+                <div class="about-card">
+                    <h3>🌟 Unique Value Proposition</h3>
+                    <p>What sets me apart is my combination of <span class="highlight-text">strong technical skills, international exposure, research publications, and practical industry experience</span>. Having completed internships in Data Analytics, Python Development, and Generative AI, I understand the full spectrum of modern software development.</p>
+                    
+                    <p>My published and upcoming <span class="highlight-text">IEEE conference papers</span> demonstrate my ability to contribute to cutting-edge research while solving real-world problems. I'm passionate about leveraging AI/ML for innovation in secure, scalable software systems.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="section fade-in">
+        <h2>Educational Journey</h2>
+        <p class="section-subtitle">Academic excellence with international exposure and specialized focus on AI/ML</p>
+        
+        <div class="education-grid">
+            <div class="education-item">
+                <div class="education-timeline">
+                    <div class="education-year">2025<br><small>Current</small></div>
+                </div>
+                <div class="education-content">
+                    <h4>🇰🇷 Exchange Semester - AI & Big Data</h4>
+                    <div class="education-school">Woosong University, Daejeon, South Korea</div>
+                    <div class="education-grade">Selected Exchange Student</div>
+                    <div class="education-details">
+                        <p><strong>Program:</strong> AI & Big Data specialization semester</p>
+                        <p><strong>Selection Process:</strong> Competitive interview-based selection from Karunya Institute</p>
+                        <p><strong>Focus Areas:</strong> Advanced AI algorithms, Big Data analytics, Korean tech industry exposure</p>
+                        <p><strong>Industry Project:</strong> Capstone collaboration with South Korean company on RAG-based AI systems</p>
+                        <p><strong>Cultural Integration:</strong> Enhanced cross-cultural communication and understanding of Korean work culture</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="education-item">
+                <div class="education-timeline">
+                    <div class="education-year">2027<br><small>Expected</small></div>
+                </div>
+                <div class="education-content">
+                    <h4>B.Tech Computer Science (AI & Machine Learning)</h4>
+                    <div class="education-school">Karunya Institute of Technology and Sciences, Coimbatore, India</div>
+                    <div class="education-grade">CGPA: 8.88 | Current Semester SGPA: 9.59</div>
+                    <div class="education-details">
+                        <p><strong>Current Status:</strong> 3rd Year (6th Semester), 3 semesters completed with CGPA: 8.57</p>
+                        <p><strong>Specialization:</strong> Artificial Intelligence and Machine Learning</p>
+                        <p><strong>Key Coursework:</strong> Machine Learning, Deep Learning, Data Structures, Algorithms, Cloud Computing, Software Engineering</p>
+                        <p><strong>Research Focus:</strong> AI/ML applications in real-world problem solving</p>
+                        <p><strong>Achievement:</strong> Selected for international exchange program</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="education-item">
+                <div class="education-timeline">
+                    <div class="education-year">2023</div>
+                </div>
+                <div class="education-content">
+                    <h4>Class XII - Science Stream</h4>
+                    <div class="education-school">Sri Sapthagiri Pre-University College, Tumkur, Karnataka</div>
+                    <div class="education-grade">87.167%</div>
+                    <div class="education-details">
+                        <p><strong>Stream:</strong> Physics, Chemistry, Mathematics, Computer Science</p>
+                        <p><strong>Achievement:</strong> Strong foundation in mathematical and computational thinking</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="education-item">
+                <div class="education-timeline">
+                    <div class="education-year">2021</div>
+                </div>
+                <div class="education-content">
+                    <h4>Class X - Secondary Education</h4>
+                    <div class="education-school">Government High School, Chikkanayakanahalli, Karnataka</div>
+                    <div class="education-grade">88.867%</div>
+                    <div class="education-details">
+                        <p><strong>Foundation:</strong> Strong academic base with consistent high performance</p>
+                        <p><strong>Early Interest:</strong> Developed passion for mathematics and logical problem-solving</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section fade-in">
+        <h2>Technical Expertise</h2>
+        <p class="section-subtitle">Comprehensive skill set aligned with modern AI/ML and software development requirements</p>
+        
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h4>
+                    <div class="skill-icon"><i class="fas fa-code"></i></div>
+                    Programming Languages
+                </h4>
+                <div class="skill-tags">
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">Java</span>
+                    <span class="skill-tag">C++</span>
+                    <span class="skill-tag">C</span>
+                    <span class="skill-tag">JavaScript</span>
+                </div>
+                <div class="skill-level">
+                    <div>Python <div class="skill-progress"><div class="skill-progress-bar" style="width: 90%"></div></div></div>
+                    <div>Java <div class="skill-progress"><div class="skill-progress-bar" style="width: 85%"></div></div></div>
+                    <div>JavaScript <div class="skill-progress"><div class="skill-progress-bar" style="width: 80%"></div></div></div>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h4>
+                    <div class="skill-icon"><i class="fas fa-robot"></i></div>
+                    AI/ML & Data Science
+                </h4>
+                <div class="skill-tags">
+                    <span class="skill-tag">Machine Learning</span>
+                    <span class="skill-tag">Deep Learning</span>
+                    <span class="skill-tag">Generative AI</span>
+                    <span class="skill-tag">RAG Systems</span>
+                    <span class="skill-tag">Computer Vision</span>
+                    <span class="skill-tag">Data Analytics</span>
+                    <span class="skill-tag">TensorFlow</span>
+                    <span class="skill-tag">PyTorch</span>
+                </div>
+                <div class="skill-level">
+                    <div>ML/AI Development <div class="skill-progress"><div class="skill-progress-bar" style="width: 88%"></div></div></div>
+                    <div>Data Analysis <div class="skill-progress"><div class="skill-progress-bar" style="width: 85%"></div></div></div>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h4>
+                    <div class="skill-icon"><i class="fas fa-globe"></i></div>
+                    Web & Full-Stack Development
+                </h4>
+                <div class="skill-tags">
+                    <span class="skill-tag">React</span>
+                    <span class="skill-tag">Angular</span>
+                    <span class="skill-tag">Node.js</span>
+                    <span class="skill-tag">Spring Boot</span>
+                    <span class="skill-tag">RESTful APIs</span>
+                    <span class="skill-tag">GraphQL</span>
+                    <span class="skill-tag">HTML5/CSS3</span>
+                </div>
+                <div class="skill-level">
+                    <div>Full-Stack Development <div class="skill-progress"><div class="skill-progress-bar" style="width: 82%"></div></div></div>
+                    <div>API Design <div class="skill-progress"><div class="skill-progress-bar" style="width: 85%"></div></div></div>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h4>
+                    <div class="skill-icon"><i class="fas fa-cloud"></i></div>
+                    Cloud & DevOps
+                </h4>
+                <div class="skill-tags">
+                    <span class="skill-tag">Oracle Cloud (OCI)</span>
+                    <span class="skill-tag">AWS</span>
+                    <span class="skill-tag">Google Cloud Platform</span>
+                    <span class="skill-tag">Docker</span>
+                    <span class="skill-tag">Kubernetes</span>
+                    <span class="skill-tag">CI/CD</span>
+                    <span class="skill-tag">Git/GitHub</span>
+                </div>
+                <div class="skill-level">
+                    <div>Cloud Architecture <div class="skill-progress"><div class="skill-progress-bar" style="width: 78%"></div></div></div>
+                    <div>DevOps Practices <div class="skill-progress"><div class="skill-progress-bar" style="width: 75%"></div></div></div>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h4>
+                    <div class="skill-icon"><i class="fas fa-database"></i></div>
+                    Database & Data Management
+                </h4>
+                <div class="skill-tags">
+                    <span class="skill-tag">MySQL</span>
+                    <span class="skill-tag">MongoDB</span>
+                    <span class="skill-tag">PostgreSQL</span>
+                    <span class="skill-tag">Redis</span>
+                    <span class="skill-tag">Data Modeling</span>
+                    <span class="skill-tag">ETL Processes</span>
+                </div>
+                <div class="skill-level">
+                    <div>Database Design <div class="skill-progress"><div class="skill-progress-bar" style="width: 80%"></div></div></div>
+                    <div>Data Processing <div class="skill-progress"><div class="skill-progress-bar" style="width: 83%"></div></div></div>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h4>
+                    <div class="skill-icon"><i class="fas fa-shield-alt"></i></div>
+                    Security & System Optimization
+                </h4>
+                <div class="skill-tags">
+                    <span class="skill-tag">Cybersecurity</span>
+                    <span class="skill-tag">System Architecture</span>
+                    <span class="skill-tag">Performance Tuning</span>
+                    <span class="skill-tag">Debugging</span>
+                    <span class="skill-tag">Microservices</span>
+                    <span class="skill-tag">Load Balancing</span>
+                </div>
+                <div class="skill-level">
+                    <div>System Optimization <div class="skill-progress"><div class="skill-progress-bar" style="width: 77%"></div></div></div>
+                    <div>Security Implementation <div class="skill-progress"><div class="skill-progress-bar" style="width: 73%"></div></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section fade-in">
+        <h2>Professional Experience</h2>
+        <p class="section-subtitle">Progressive industry experience across AI/ML, Python development, and data analytics</p>
+        
+        <div class="experience-grid">
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div class="experience-title">
+                        <h4>Generative AI Intern</h4>
+                        <div class="experience-company">YoungMinds Technology Solutions Pvt. Ltd.</div>
+                        <div class="experience-description">MSME Verified Company • Advanced AI/ML Focus</div>
+                    </div>
+                    <div class="experience-date">May - July 2025</div>
+                </div>
+                <div class="experience-achievements">
+                    <ul>
+                        <li><strong>Generative AI Systems Development:</strong> Worked extensively on cutting-edge GenAI systems, focusing on <span class="achievement-metric">prompt engineering optimization</span> and advanced text-to-image generation models</li>
+                        <li><strong>Transformer Architecture:</strong> Gained deep hands-on experience with transformer models, implementing <span class="achievement-metric">fine-tuning techniques</span> for domain-specific applications</li>
+                        <li><strong>Applied AI Solutions:</strong> Developed practical GenAI applications for real-world use cases, contributing to the company's AI product portfolio</li>
+                        <li><strong>Model Evaluation:</strong> Implemented comprehensive evaluation frameworks for GenAI applications, ensuring <span class="achievement-metric">quality and reliability metrics</span></li>
+                        <li><strong>Research & Development:</strong> Collaborated with senior AI researchers on innovative approaches to generative modeling</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div class="experience-title">
+                        <h4>Python Developer Intern</h4>
+                        <div class="experience-company">Cognifyz Technologies</div>
+                        <div class="experience-description">Backend Development & System Optimization</div>
+                    </div>
+                    <div class="experience-date">2024</div>
+                </div>
+                <div class="experience-achievements">
+                    <ul>
+                        <li><strong>Backend Process Automation:</strong> Designed and implemented automated backend systems using Python, streamlining <span class="achievement-metric">workflow efficiency by 35%</span></li>
+                        <li><strong>Server-Side Optimization:</strong> Optimized server-side logic and database queries, achieving <span class="achievement-metric">20% performance improvement</span> in application response times</li>
+                        <li><strong>Scalable Architecture:</strong> Developed scalable solutions using microservices architecture, ensuring robust system performance under high load</li>
+                        <li><strong>API Development:</strong> Built and maintained RESTful APIs with comprehensive documentation and testing suites</li>
+                        <li><strong>Code Quality:</strong> Implemented best practices in code review, testing, and deployment processes</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div class="experience-title">
+                        <h4>Data Analyst Intern</h4>
+                        <div class="experience-company">Unified Mentor</div>
+                        <div class="experience-description">Data Analytics & Business Intelligence</div>
+                    </div>
+                    <div class="experience-date">2024</div>
+                </div>
+                <div class="experience-achievements">
+                    <ul>
+                        <li><strong>Complex Data Analysis:</strong> Extracted, cleaned, and analyzed large-scale datasets using Python, pandas, and advanced statistical methods</li>
+                        <li><strong>Business Intelligence:</strong> Created actionable business insights through data visualization and predictive modeling, supporting <span class="achievement-metric">strategic decision-making</span></li>
+                        <li><strong>Dashboard Development:</strong> Built interactive Python-based dashboards using Plotly and Streamlit, improving <span class="achievement-metric">data accessibility by 40%</span></li>
+                        <li><strong>Statistical Analysis:</strong> Performed comprehensive statistical analysis and hypothesis testing for business problem solving</li>
+                        <li><strong>Data Pipeline:</strong> Designed efficient data processing pipelines for continuous analytics workflows</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section fade-in">
+        <h2>Featured Projects</h2>
+        <p class="section-subtitle">Innovative solutions showcasing AI/ML expertise and software engineering skills</p>
+        
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">🇰🇷</div>
+                    <h4>Industry Capstone Project - Solar Equipment AI Assistant</h4>
+                </div>
+                <div class="project-content">
+                    <div class="project-status">Active Collaboration - Woosong University Partnership</div>
+                    <div class="project-description">
+                        <strong>Company:</strong> South Korean Industry Partner<br>
+                        <strong>Role:</strong> AI Developer & System Architect<br><br>
+                        <strong>Project Scope:</strong> Developing an advanced system to digitize solar equipment manuals and implement a RAG (Retrieval-Augmented Generation) based Q&A system for technician support. This project combines NLP, knowledge management, and practical AI applications in the renewable energy sector.
+                        <br><br>
+                        <strong>Key Responsibilities:</strong>
+                        • Knowledge structuring and semantic search implementation<br>
+                        • ML pipeline development for accurate information retrieval<br>
+                        • Integration with existing solar equipment databases<br>
+                        • User interface design for technician workflow optimization
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">RAG Architecture</span>
+                        <span class="tech-tag">NLP</span>
+                        <span class="tech-tag">Vector Databases</span>
+                        <span class="tech-tag">LLM Integration</span>
+                        <span class="tech-tag">Knowledge Graphs</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">🥛</div>
+                    <h4>AI-Driven Spoilage Detection in Dairy Supply Chains</h4>
+                </div>
+                <div class="project-content">
+                    <div class="project-status">Research Paper Under IEEE Review - 2025</div>
+                    <div class="project-description">
+                        Designed and implemented a comprehensive AI/ML system for detecting spoilage in dairy products throughout the supply chain. This project addresses critical food safety challenges using computer vision, IoT sensors, and predictive analytics.
+                        <br><br>
+                        <strong>Innovation:</strong> Combined multi-sensor data (visual, thermal, chemical) with machine learning models to predict spoilage before it becomes visible, potentially saving millions in food waste.
+                        <br><br>
+                        <strong>Impact:</strong> Selected as college's flagship AI project with potential for industry implementation.
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-tag">Computer Vision</span>
+                        <span class="tech-tag">TensorFlow</span>
+                        <span class="tech-tag">IoT Integration</span>
+                        <span class="tech-tag">Predictive Analytics</span>
+                        <span class="tech-tag">CNN</span>
+                        <span class="tech-tag">Time Series Analysis</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">📚</div>
+                    <h4>Enterprise Library Management System</h4>
+                </div>
+                <div class="project-content">
+                    <div class="project-status">Production Ready - 2024</div>
+                    <div class="project-description">
+                        Full-stack enterprise application built with modern technologies, featuring comprehensive book management, user authentication, advanced search capabilities, and real-time inventory tracking.
+                        <br><br>
+                        <strong>Architecture:</strong> Microservices-based architecture with Spring Boot backend, React frontend, and MySQL database with Redis caching for optimal performance.
+                        <br><br>
+                        <strong>Features:</strong> Role-based access control, automated notifications, analytics dashboard, and mobile-responsive design.
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-tag">Spring Boot</span>
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">MySQL</span>
+                        <span class="tech-tag">REST APIs</span>
+                        <span class="tech-tag">Redis</span>
+                        <span class="tech-tag">JWT Auth</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">🎵</div>
+                    <h4>AI-Based Music Recommendation Engine</h4>
+                </div>
+                <div class="project-content">
+                    <div class="project-status">ML Innovation Project - 2023</div>
+                    <div class="project-description">
+                        Advanced machine learning system for personalized music recommendations using collaborative filtering, content-based approaches, and hybrid algorithms. Implemented deep learning techniques for audio feature extraction and user behavior analysis.
+                        <br><br>
+                        <strong>Algorithms:</strong> Matrix factorization, neural collaborative filtering, and audio signal processing for comprehensive recommendation accuracy.
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Scikit-learn</span>
+                        <span class="tech-tag">Neural Networks</span>
+                        <span class="tech-tag">Audio Processing</span>
+                        <span class="tech-tag">Collaborative Filtering</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">⚙️</div>
+                    <h4>Advanced CPU Scheduling Simulator</h4>
+                </div>
+                <div class="project-content">
+                    <div class="project-status">Operating Systems Project - 2024</div>
+                    <div class="project-description">
+                        Interactive GUI-based simulator implementing multiple CPU scheduling algorithms (FCFS, SJF, Round Robin, Priority) with real-time Gantt chart visualization and performance metrics analysis.
+                        <br><br>
+                        <strong>Educational Impact:</strong> Used by students and faculty for understanding scheduling algorithms through visual representation and performance comparison.
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-tag">Java</span>
+                        <span class="tech-tag">Swing GUI</span>
+                        <span class="tech-tag">Algorithms</span>
+                        <span class="tech-tag">Data Visualization</span>
+                        <span class="tech-tag">Performance Analysis</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">💡</div>
+                    <h4>Smart Street Light with IoT Grid Integration</h4>
+                </div>
+                <div class="project-content">
+                    <div class="project-status">IEEE Conference Paper - 2023</div>
+                    <div class="project-description">
+                        IoT-based intelligent street lighting system integrated with smart grid technology for optimal energy consumption and urban sustainability. Features automatic brightness adjustment, remote monitoring, and predictive maintenance capabilities.
+                        <br><br>
+                        <strong>Innovation:</strong> Dynamic energy optimization based on traffic patterns, weather conditions, and grid load balancing, achieving up to 60% energy savings.
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-tag">IoT</span>
+                        <span class="tech-tag">Arduino</span>
+                        <span class="tech-tag">Smart Grids</span>
+                        <span class="tech-tag">Energy Optimization</span>
+                        <span class="tech-tag">Sensor Networks</span>
+                        <span class="tech-tag">Data Analytics</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="section fade-in">
+        <h2>Certifications & Professional Development</h2>
+        <p class="section-subtitle">Continuous learning through globally recognized certifications and specialized training programs</p>
+        
+        <div class="cert-grid">
+            <!-- Oracle Certification - Featured -->
+            <div class="cert-item oracle-cert">
+                <div class="cert-icon">
+                    <i class="fab fa-oracle"></i>
+                </div>
+                <h5>Oracle Cloud Infrastructure AI Foundations Associate</h5>
+                <p><strong>Latest Achievement!</strong> Comprehensive AI fundamentals and cloud infrastructure certification through Oracle University's intensive training program.</p>
+                <div class="cert-date">September 15, 2025</div>
+                <div class="cert-verify">
+                    <strong>Certificate ID:</strong> 2381067OCI25AICFA<br>
+                    <strong>Verification:</strong> Proctored exam with live camera monitoring<br>
+                    <a href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=68A82373F9E294D17E11E5F63BD476639EED891F9D4CD448FDA75615023B8A5C" 
+                       target="_blank" class="verify-btn">
+                        <i class="fas fa-external-link-alt"></i> Verify Certification
+                    </a>
+                </div>
+            </div>
+
+            <div class="cert-item">
+                <div class="cert-icon">
+                    <i class="fab fa-google"></i>
+                </div>
+                <h5>Google Cloud Platform Certifications</h5>
+                <p><strong>Multiple Achievements:</strong><br>
+                • Generative AI Arcade Game (Silver Badge)<br>
+                • AI Essentials<br>
+                • Cloud Computing Foundations</p>
+                <div class="cert-date">2024-2025</div>
+            </div>
+
+            <div class="cert-item">
+                <div class="cert-icon">
+                    <i class="fas fa-cube"></i>
+                </div>
+                <h5>IBM Blockchain Certification</h5>
+                <p><strong>Specialized Training:</strong><br>
+                Build an IoT Blockchain Network for Supply Chain Management - Advanced distributed systems and blockchain implementation</p>
+                <div class="cert-date">2024</div>
+            </div>
+
+            <div class="cert-item">
+                <div class="cert-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h5>Cisco Networking & Security</h5>
+                <p><strong>Triple Certification:</strong><br>
+                • Introduction to Cybersecurity<br>
+                • Python Programming<br>
+                • C Programming</p>
+                <div class="cert-date">2024</div>
+            </div>
+
+            <div class="cert-item">
+                <div class="cert-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h5>Coursera Cybersecurity Professional Series</h5>
+                <p><strong>Comprehensive Security Training:</strong><br>
+                • Foundations of Cybersecurity<br>
+                • Security Risk Management<br>
+                • Networks and Network Security<br>
+                • Python Security Automation</p>
+                <div class="cert-date">2024</div>
+            </div>
+
+            <div class="cert-item">
+                <div class="cert-icon">
+                    <i class="fas fa-microchip"></i>
+                </div>
+                <h5>Arduino & IoT Development</h5>
+                <p><strong>Hardware Integration:</strong><br>
+                Mastering Arduino by Building Real-World Applications - Hands-on experience with embedded systems and IoT solutions</p>
+                <div class="cert-date">2023</div>
+            </div>
+
+            <div class="cert-item">
+                <div class="cert-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h5>NPTEL AI Specialization</h5>
+                <p><strong>Advanced AI Training:</strong><br>
+                Applied Accelerated Artificial Intelligence and multiple specialized AI/ML courses from top Indian institutes</p>
+                <div class="cert-date">2023-2024</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Publications Section -->
+    <section id="publications" class="section fade-in">
+        <h2>Research Publications & Academic Contributions</h2>
+        <p class="section-subtitle">Contributing to cutting-edge research in AI/ML, IoT, and smart systems</p>
+        
+        <div class="publications-grid">
+            <div class="publication-item">
+                <h4>🔬 AI-Driven Spoilage Detection in Dairy Supply Chains: A Multi-Sensor Approach</h4>
+                <div class="publication-status">Under IEEE Conference Review - 2025</div>
+                <div class="publication-description">
+                    <strong>Research Focus:</strong> Novel approach combining computer vision, IoT sensors, and machine learning for early spoilage detection in dairy products throughout the supply chain.
+                    <br><br>
+                    <strong>Methodology:</strong> Implemented deep convolutional neural networks with multi-modal sensor fusion for real-time quality assessment. The system integrates visual analysis, temperature monitoring, and chemical sensor data to predict spoilage 24-48 hours before traditional detection methods.
+                    <br><br>
+                    <strong>Impact & Innovation:</strong> This research addresses critical food safety challenges and has potential applications across the food industry. The work demonstrates significant improvements in prediction accuracy (92.5%) compared to existing methods and could prevent substantial food waste.
+                    <br><br>
+                    <strong>Technical Contributions:</strong>
+                    • Advanced image processing algorithms for dairy product analysis<br>
+                    • Real-time IoT data processing pipeline<br>
+                    • Machine learning models optimized for supply chain environments<br>
+                    • Cost-effective sensor integration methodology
+                </div>
+            </div>
+
+            <div class="publication-item">
+                <h4>⚡ Advanced Smart Street Light System with Smart Grid Integration: Towards Sustainable Urban Infrastructure</h4>
+                <div class="publication-status">IEEE Conference Paper (In Progress) - 2023</div>
+                <div class="publication-description">
+                    <strong>Research Domain:</strong> IoT-based smart city infrastructure with focus on energy-efficient street lighting integrated with intelligent grid systems.
+                    <br><br>
+                    <strong>Key Innovations:</strong> Developed an adaptive lighting system that dynamically adjusts brightness based on traffic patterns, weather conditions, and grid energy availability. The system achieves optimal energy consumption while maintaining safety standards.
+                    <br><br>
+                    <strong>Technical Implementation:</strong>
+                    • Arduino-based distributed sensor networks<br>
+                    • Real-time data processing and decision algorithms<br>
+                    • Smart grid communication protocols<br>
+                    • Energy optimization algorithms<br>
+                    • Predictive maintenance capabilities
+                    <br><br>
+                    <strong>Results:</strong> Demonstrated up to 60% energy savings compared to conventional street lighting while improving response times for maintenance issues. The research contributes to sustainable urban development and smart city initiatives.
+                </div>
+            </div>
+
+            <div class="publication-item">
+                <h4>📊 Research Portfolio: Ongoing Academic Contributions</h4>
+                <div class="publication-status">Multiple Research Tracks - 2023-2025</div>
+                <div class="publication-description">
+                    <strong>Active Research Areas:</strong>
+                    <br><br>
+                    <strong>1. Generative AI Applications:</strong> Exploring practical applications of RAG systems in industrial settings, with focus on knowledge management and automated technical support.
+                    <br><br>
+                    <strong>2. Cross-Cultural AI Systems:</strong> Research on developing AI systems that work effectively across different cultural and linguistic contexts, informed by international exchange experience.
+                    <br><br>
+                    <strong>3. Sustainable Computing:</strong> Investigating energy-efficient AI/ML algorithms and their applications in green technology solutions.
+                    <br><br>
+                    <strong>Academic Impact:</strong> Regular participation in college research symposiums, peer review processes, and collaboration with industry partners on applied research projects.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Additional Technical Achievements Section -->
+    <section id="achievements" class="section fade-in">
+        <h2>Key Achievements & Recognition</h2>
+        <p class="section-subtitle">Notable accomplishments in academics, research, and professional development</p>
+        
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h4>
+                    <div class="skill-icon"><i class="fas fa-trophy"></i></div>
+                    Academic Excellence
+                </h4>
+                <div class="about-card">
+                    <ul style="list-style: none; padding: 0;">
+                        <li>🏆 <strong>International Exchange Selection:</strong> Competitive interview-based selection for Woosong University exchange program</li>
+                        <li>📊 <strong>Consistent High Performance:</strong> Current CGPA 8.88, Latest SGPA 9.59</li>
+                        <li>🎯 <strong>Research Recognition:</strong> College-selected flagship AI project for IEEE publication</li>
+                        <li>🌟 <strong>Cross-Cultural Competence:</strong> Successfully adapting to Korean academic environment and industry collaboration</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h4>
+                    <div class="skill-icon"><i class="fas fa-rocket"></i></div>
+                    Professional Impact
+                </h4>
+                <div class="about-card">
+                    <ul style="list-style: none; padding: 0;">
+                        <li>⚡ <strong>Performance Optimization:</strong> Achieved 20% improvement in application performance during Python development internship</li>
+                        <li>📈 <strong>Business Intelligence:</strong> Built dashboards that improved data-driven decision efficiency by 40%</li>
+                        <li>🔧 <strong>Automation Excellence:</strong> Streamlined backend processes with 35% workflow efficiency improvement</li>
+                        <li>🌐 <strong>Industry Collaboration:</strong> Active capstone project with South Korean company</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h4>
+                    <div class="skill-icon"><i class="fas fa-language"></i></div>
+                    Communication & Languages
+                </h4>
+                <div class="about-card">
+                    <ul style="list-style: none; padding: 0;">
+                        <li>🗣️ <strong>English:</strong> Fluent (C1 - Advanced) - Excellent communication & leadership skills</li>
+                        <li>🇰🇷 <strong>Korean Cultural Adaptation:</strong> Successfully integrated into Korean academic and professional environment</li>
+                        <li>💼 <strong>Technical Communication:</strong> Experience presenting to international teams and stakeholders</li>
+                        <li>🤝 <strong>Cross-Cultural Collaboration:</strong> Proven ability to work effectively in diverse, international teams</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-cta">Ready to Innovate Together?</div>
+            <div class="footer-subtitle">
+                Bringing AI/ML expertise, international experience, and innovative thinking to South Korea's tech ecosystem
+            </div>
+            
+            <div class="social-links">
+                <a href="mailto:akash23@karunya.edu.in" class="social-link" title="Official Email">
+                    <i class="fas fa-university"></i>
+                </a>
+                <a href="mailto:akashkechu635@gmail.com" class="social-link" title="Personal Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/akash-k-37265b28a" target="_blank" class="social-link" title="LinkedIn">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="tel:010-2250-2368" class="social-link" title="Korea Phone">
+                    <i class="fas fa-phone"></i>
+                </a>
+                <a href="tel:+919742763315" class="social-link" title="India Phone">
+                    <i class="fas fa-mobile-alt"></i>
+                </a>
+            </div>
+            
+            <div class="footer-divider">
+                <p>&copy; 2025 Akash K. Portfolio crafted with passion for innovation.</p>
+                <p style="font-size: 1rem; margin-top: 1rem;">
+                    <span class="korea-flag">🇰🇷</span> Currently studying at Woosong University, Daejeon
+                    <span style="margin: 0 1rem;">•</span>
+                    <span class="korea-flag">🇮🇳</span> Karunya Institute of Technology and Sciences
+                </p>
+                <p style="font-size: 0.9rem; opacity: 0.8; margin-top: 0.5rem;">
+                    "Bridging Innovation Between Cultures Through Technology"
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Enhanced navigation and animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navbar scroll effect
+            const navbar = document.getElementById('navbar');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+
+                // Update active nav link with enhanced logic
+                let current = '';
+                const sections = document.querySelectorAll('section');
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (scrollY >= (sectionTop - 200)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+
+            // Enhanced smooth scroll for nav links
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    if (targetSection) {
+                        const offsetTop = targetSection.offsetTop - 100;
+                        window.scrollTo({
+                            top: offsetTop,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Enhanced fade in animation on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all fade-in elements
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Enhanced card interactions
+            const cards = document.querySelectorAll('.project-card, .cert-item, .skill-category, .experience-item, .education-content, .about-card');
+            cards.forEach(card => {
+                card.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                });
+
+                // Add hover sound effect simulation
+                card.addEventListener('mouseenter', function() {
+                    this.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+                });
+            });
+
+            // Enhanced typing effect for hero subtitle
+            const subtitle = document.querySelector('.hero .subtitle');
+            if (subtitle) {
+                const text = subtitle.textContent;
+                subtitle.textContent = '';
+                let i = 0;
+                
+                function typeWriter() {
+                    if (i < text.length) {
+                        subtitle.textContent += text.charAt(i);
+                        i++;
+                        setTimeout(typeWriter, 80);
+                    }
+                }
+                
+                setTimeout(typeWriter, 1500);
+            }
+
+            // Skill progress bar animations
+            const skillBars = document.querySelectorAll('.skill-progress-bar');
+            const skillObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const bar = entry.target;
+                        const width = bar.style.width;
+                        bar.style.width = '0%';
+                        setTimeout(() => {
+                            bar.style.width = width;
+                        }, 500);
+                    }
+                });
+            });
+
+            skillBars.forEach(bar => {
+                skillObserver.observe(bar);
+            });
+
+            // Enhanced floating animation for profile image
+            const profileImg = document.querySelector('.profile-img');
+            if (profileImg) {
+                let floatDirection = 1;
+                setInterval(() => {
+                    profileImg.style.transform = `translateY(${floatDirection * 8}px)`;
+                    floatDirection *= -1;
+                }, 2000);
+            }
+
+            // Oracle banner special effects
+            const oracleBanner = document.querySelector('.oracle-banner');
+            if (oracleBanner) {
+                setInterval(() => {
+                    oracleBanner.style.boxShadow = '0 0 40px rgba(255, 0, 0, 0.4)';
+                    setTimeout(() => {
+                        oracleBanner.style.boxShadow = 'var(--shadow-hover)';
+                    }, 1000);
+                }, 4000);
+            }
+
+            // Dynamic background color shifting
+            let hue = 0;
+            setInterval(() => {
+                hue = (hue + 1) % 360;
+                document.documentElement.style.setProperty(
+                    '--primary', 
+                    `hsl(${hue}, 70%, 65%)`
+                );
+            }, 100);
+
+            // Contact form validation and interaction
+            const contactItems = document.querySelectorAll('.contact-item');
+            contactItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    // Add click feedback
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                });
+            });
+
+            // Enhanced project card interactions
+            const projectCards = document.querySelectorAll('.project-card');
+            projectCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-15px) scale(1.02)';
+                });
+
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(-10px) scale(1)';
+                });
+            });
+
+            // Certification verification button enhancement
+            const verifyBtn = document.querySelector('.verify-btn');
+            if (verifyBtn) {
+                verifyBtn.addEventListener('click', function(e) {
+                    // Add verification click animation
+                    this.style.transform = 'scale(0.9)';
+                    this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verifying...';
+                    
+                    setTimeout(() => {
+                        this.style.transform = '';
+                        this.innerHTML = '<i class="fas fa-external-link-alt"></i> Verify Certification';
+                    }, 1000);
+                });
+            }
+        });
+
+        // Enhanced console message for recruiters
+        console.log(`
+        🚀 Welcome to Akash K's Portfolio!
+        
+        📧 Contact Information:
+        • Official: akash23@karunya.edu.in
+        • Personal: akashkechu635@gmail.com
+        • Korea: 010-2250-2368
+        • India: +91 9742763315
+        
+        🎯 Current Status:
+        • 3rd Year B.Tech AI/ML Student
+        • Exchange Student at Woosong University, South Korea
+        • Oracle Cloud Infrastructure AI Certified
+        • Active Industry Collaboration
+        
+        💼 Expertise:
+        • AI/ML Development & Research
+        • Full-Stack Software Engineering
+        • Cloud Architecture (Oracle, AWS, GCP)
+        • Cross-Cultural Team Collaboration
+        
+        🇰🇷 Ready to contribute to South Korea's innovative tech ecosystem!
+        `);
+
+        // Performance optimization
+        window.addEventListener('load', function() {
+            // Preload critical animations
+            document.body.classList.add('loaded');
+            
+            // Lazy load non-critical animations
+            setTimeout(() => {
+                document.querySelectorAll('.floating').forEach(el => {
+                    el.style.animationPlayState = 'running';
+                });
+            }, 2000);
+        });
+
+        // Add keyboard navigation support
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Tab') {
+                document.body.classList.add('keyboard-navigation');
+            }
+        });
+
+        document.addEventListener('mousedown', function(e) {
+            document.body.classList.remove('keyboard-navigation');
+        });
+    </script>
+</body>
+</html>
